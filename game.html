@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIC TAC TOE ✨ - Game</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="game-page">
+  <div id="mainContainer">
+    <div id="bgFireworks"></div>
+    <div id="status-container">
+      <div class="title-row">
+        <h1 class="title">
+          TIC TAC TOE  
+          <span class="xo-x">X</span>
+          <span class="xo-o">O</span>
+        </h1>
+
+        <i id="settingsBtn" class="bi bi-gear settings-icon"></i>
+      </div>
+
+      <div class="status-row">
+        <div id="turnIndicator" class="turn-x">Turn: X</div>
+        <div class="status-actions">
+          <button id="restartBtn" class="btn"> <i class="bi bi-arrow-clockwise"></i></button>
+          <button id="homeBtn" class="btn"> <i class="bi bi-house"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameContainer">
+      <div id="game">
+        <div id="gridContainer">
+          <div class="cell" data-cell></div>
+          <div class="cell" data-cell></div>
+          <div class="cell" data-cell></div>
+          <div class="cell" data-cell></div>
+          <div class="cell" data-cell></div>
+          <div class="cell" data-cell></div>
+          <div class="cell" data-cell></div>
+          <div class="cell" data-cell></div>
+          <div class="cell" data-cell></div>
+        </div>
+        <div id="winningLine" class="winning-line hidden"></div>
+      </div>
+
+      <div id="scoreboard">
+          <div class="score-box">
+              <span id="scoreA-label">PLAYER X</span>
+              <span id="scoreA-value">0</span>
+          </div>
+
+          <div class="score-box middle-score">
+              <span>DRAWS</span>
+              <span id="draw-score">0</span>
+          </div>
+
+          <div class="score-box">
+              <span id="scoreB-label">PLAYER O</span>
+              <span id="scoreB-value">0</span>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay"></div>
+
+  <div id="statusPopup">
+    <div id="winFancy" class="win-fancy hidden">
+        <span id="winnerText"></span>
+    </div>
+
+    <div id="winParticles"></div>
+    <div id="statusMessage"></div>
+    <button id="nextRoundBtnPopup" class="btn"><i class="bi bi-arrow-repeat"></i> Next Round</button>
+    <button id="quitBtn" class="btn"><i class="bi bi-box-arrow-left"></i> Quit</button>
+  </div>
+
+  <!-- SETTINGS OVERLAY -->
+  <div id="settingsOverlay" class="overlay"></div>
+
+  <!-- SETTINGS POPUP -->
+  <div id="settingsPopup" class="popup">
+    <i id="closeSettingsBtn" class="bi bi-x-circle-fill popup-close"></i>
+
+    <h3>Settings</h3>
+
+    <div class="popup-section">
+      <span>Sound</span>
+      <label class="switch">
+        <input type="checkbox" id="soundToggle" checked>
+        <span class="slider-switch"></span>
+      </label>
+    </div>
+
+    <div class="popup-section">
+      <span>Theme:</span>
+      <button class="theme-btn active" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="neon">Neon</button>
+      <button class="theme-btn" data-theme="retro">Retro</button>
+    </div>
+  </div>
+
+
+
+  <!-- SOUND EFFECTS -->
+  <audio id="clickSound" src="assets/sounds/click.mp3"></audio>
+  <audio id="winSound" src="assets/sounds/win.mp3"></audio>
+  <audio id="drawSound" src="assets/sounds/draw.mp3"></audio>
+
+  <script src="game.js"></script>
+</body>
+</html>

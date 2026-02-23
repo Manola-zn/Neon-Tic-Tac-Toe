@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIC TAC TOE ✨ </title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="choose-page">
+
+<div class="card">
+    <h1 class="title">
+          TIC TAC TOE  
+          <span class="xo-x">X</span> <span class="xo-o">O</span>
+    </h1>
+
+    <!-- Settings Icon Top Right -->
+    <i id="settingsBtn" class="bi bi-gear settings-icon"></i>
+
+    <!-- X/O Toggle -->
+    <div class="xo-toggle">
+      <button class="xo-btn" data-mark="X">X</button>
+      <button class="xo-btn" data-mark="O">O</button>
+      <div class="slider"></div>
+    </div>
+    <p class="note" id="xoNote">Click X or O to select</p>
+
+    <!-- Difficulty -->
+    <div id="difficultyContainer" class="hidden">
+      <div class="xo-toggle difficulty-toggle">
+        <button class="xo-btn" data-diff="easy">Easy</button>
+        <button class="xo-btn" data-diff="medium">Medium</button>
+        <button class="xo-btn" data-diff="hard">Hard</button>
+        <div class="slider"></div>
+      </div>
+    </div>
+
+    <!-- Choose Game Mode -->
+    <div class="choice-buttons mode-select">
+      <button class="btn mode-btn" data-mode="cpu">
+        <i class="bi bi-cpu"></i> VS CPU
+      </button>
+      <button class="btn mode-btn" data-mode="pvp">
+        <i class="bi bi-people"></i> PVP
+      </button>
+    </div>
+    
+    <footer class="developer-credit">
+      Developed by 
+      <a href="https://github.com/Manola-zn" target="_blank">Manola Pillay</a> 
+    </footer>
+  </div>
+
+  <!-- SETTINGS OVERLAY -->
+  <div id="settingsOverlay" class="overlay"></div>
+
+  <!-- SETTINGS POPUP -->
+  <div id="settingsPopup" class="popup">
+    <i id="closeSettingsBtn" class="bi bi-x-circle-fill popup-close"></i>
+
+    <h3>Settings</h3>
+
+    <div class="popup-section">
+      <span>Sound</span>
+      <label class="switch">
+        <input type="checkbox" id="soundToggle" checked>
+        <span class="slider-switch"></span>
+      </label>
+    </div>
+
+    <div class="popup-section">
+      <span>Theme:</span>
+      <button class="theme-btn active" data-theme="dark">Dark</button>
+      <button class="theme-btn" data-theme="neon">Neon</button>
+      <button class="theme-btn" data-theme="retro">Retro</button>
+    </div>
+  </div>
+
+  <!-- CREATIVE WARNING POPUP -->
+  <div id="warnOverlay" class="warn-overlay hidden"></div>
+
+  <div id="warnPopup" class="warn-box hidden">
+      <div class="warn-icon">
+          <div class="warn-circle"></div>
+          <i class="bi bi-exclamation-lg warn-ex"></i>
+      </div>
+
+      <p id="warnMessage" class="warn-text">Please choose X or O first!</p>
+
+      <button id="warnOkBtn" class="warn-btn">OK</button>
+  </div>
+
+<script src="game.js"></script>
+</body>
+</html>
